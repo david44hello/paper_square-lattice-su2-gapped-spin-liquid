@@ -8,8 +8,8 @@ project:
     with one spin 1/2 at each site, each commuting with all spin rotations and with time reversal,
     such that the sum of all their translates has the following properties. (1) On all sufficiently
     large periodic lattices with an even number of sites the kernel has dimension four and consists
-    of singlets, the spectrum off the kernel is at least 49/50, no operator in a box of at most half
-    the extent in each direction distinguishes the kernel vectors, and for an odd number of
+    of singlets, the spectrum off the kernel is at least 49/50, no operator in an axis-aligned periodic
+    box with at most half the sites in each coordinate direction distinguishes the kernel vectors, and for an odd number of
     rows the joint momenta are (0,0) and (pi,0), each twice, for an odd number of sites in a row they
     are (0,0) and (0,pi), each twice. (2) On the infinite lattice there is a unique frustration-free state. It
     is pure and invariant under translations, spin rotations and time reversal, it is the only

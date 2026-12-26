@@ -39,11 +39,11 @@ All definitions that Theorem 1.1 uses stand in three files, and once more in `Re
 
 `SpinLiquid/Defs/Model.lean` has the construction: tiles, slots, marker, tags, the four states `psi`, the gates of the decoder, and the reference system with its four states `phi`.
 
-1. **Tools.** `Ops` (operators on parts of a system), `LinAlg` (projections and gaps), `Coloring` (colorings of large tori), `CircuitLocal` (layered circuits enlarge supports by a fixed distance).
-2. **The row.** `Renewal` (word counts), `RowDefs`, `RowClass`, `RowBlocks` (words with given numbers of zeros at both ends), `BondModel` (gap of neighboring block pairs), `RowGap`, `RowLocal`, `Row`.
+1. **Tools.** `Ops` (operators on parts of a system), `LinAlg` (projections and gaps), `Coloring` (colorings of large tori), `CircuitLocal` (on sufficiently large tori, properly colored local unitary circuits enlarge supports by at most `2*r*n*K` for radius `r`, `n` stages and `K` colors).
+2. **The row.** `Renewal` (weighted composition counts), `RowDefs`, `RowClass`, `RowBlocks` (words with given numbers of zeros at both ends), `BondModel` (gap of neighboring block pairs), `RowGap`, `RowLocal`, `Row`.
 3. **The edge bits.** `FineChains`, `Fine`, `FineLocal` (the odd toric code: four sectors, gap, indistinguishability), `EdgeUnique`.
-4. **Encoding and decoding.** `Marker`, `TileStates`, `Tilings`, `Singlets`, `Translations`, `States`, `Tiles`, `Edges`, `Lifts`, `Decoder`, `GateLocal`. The result is `decoder_psi`: the decoder carries `psi`, with clean auxiliary bits, to `phi`, whatever the order of the gates inside each stage.
-5. **The Hamiltonian and item 1.** `Parent` (four projections that kill all four states on all large tori of even area and dominate the compressed reference terms), `TorusCase`.
+4. **Encoding and decoding.** `Marker`, `TileStates`, `Tilings`, `Singlets`, `Translations`, `States`, `Tiles`, `Edges`, `Lifts`, `Decoder`, `GateLocal`. For `N,M ≥ 1000`, `decoder_psi` takes `psi` with clean auxiliary bits to `phi` for any one coloring `c` of the sites. The same `c` sets the gate order in all seven stages.
+5. **The Hamiltonian and item 1.** `Parent` (four projections that kill all four states on all large tori of even area and dominate the compressed reference terms for every `Proper 80` coloring with the chosen palette), `TorusCase`.
 6. **Item 2.** `RefUnique` and `LocalUnique` (local uniqueness), `PlaneGround`, `PlaneSymmetry`, `Gns`, `BulkForm`, `BulkOperator`, `PlaneCase`.
 7. **Item 3.** `Deform` (joining gapped paths), `Conjugate` (removing the decoder), `PathRows`, `PathFlip`, `PathCase`.
 8. **The theorem.** `SpinLiquid/Paper/Statements.lean` puts the three items together.
