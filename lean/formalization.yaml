@@ -1,0 +1,115 @@
+version: v0.4
+project:
+  name: >-
+    A gapped SU(2)-invariant spin liquid with one spin 1/2 per square-lattice site
+  description: >-
+    One compared theorem, SpinLiquid.theorem_1_1, which is Theorem 1.1 of the paper with all three
+    items. There is a finite list of orthogonal projections on finite subsets of the square lattice,
+    with one spin 1/2 at each site, each commuting with all spin rotations and with time reversal,
+    such that the sum of all their translates has the following properties. (1) On all sufficiently
+    large periodic lattices with an even number of sites the kernel has dimension four and consists
+    of singlets, the spectrum off the kernel is at least 49/50, no operator in a box of at most half
+    the extent in each direction distinguishes the kernel vectors, and for an odd number of
+    rows the joint momenta are (0,0) and (pi,0), each twice, for an odd number of sites in a row they
+    are (0,0) and (0,pi), each twice. (2) On the infinite lattice there is a unique frustration-free state. It
+    is pure and invariant under translations, spin rotations and time reversal, it is the only
+    translation-invariant state of minimal energy density, and its bulk Hamiltonian has a simple zero
+    and all other spectrum at least 49/50. (3) On all sufficiently large
+    periodic lattices with an even number of sites, after three two-level systems are adjoined at
+    each site, with one-site penalties, piecewise smooth paths of sums of local terms lead to the
+    toric code with one-site penalties, with uniform bounds on range, number, norms and first
+    derivatives of the terms and on the gap, and one periodic rule serves all such lattices whose
+    periods are divisible by a fixed number. The theorem has no hypotheses and uses only Lean's three standard
+    axioms.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el, quant-ph]
+  msc2020: [82B20, 82B10, 81V70, 81P73]
+sources:
+- title: "One Spin-1/2 per Site Suffices for a Gapped SU(2)-Invariant Spin Liquid on the Square Lattice"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25645682
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25645682
+  relationship: formalizes
+  note: >-
+    Preprint, December 26, 2026 (version 1: doi:10.5281/zenodo.25645683). Theorem 1.1 is proved in
+    full. The Lean proof constructs a variant of the printed Hamiltonian.
+    Proposition 7.1 on two separated spins is not formalized.
+- title: "Fault-tolerant quantum computation by anyons"
+  authors: [A. Yu. Kitaev]
+  id: 10.1016/S0003-4916(02)00018-0
+  type: paper
+  relationship: uses
+  note: >-
+    The toric code of this paper is the end point of the paths in item 3. Lean defines it in
+    SpinLiquid/Defs/Path.lean. No result of this paper is assumed.
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    A gapped SU(2)-invariant spin liquid with one spin 1/2 per square-lattice site
+  abstract: >-
+    A machine-checked proof that a finite-range Hamiltonian on the square lattice, a sum of all
+    translates of finitely many projections that commute with spin rotations and time reversal, with
+    one spin 1/2 at each site, has four locally indistinguishable singlet ground states and a gap of
+    at least 49/50 on all large tori of even area, a unique, pure, symmetric and gapped
+    frustration-free state on the infinite lattice, and, after three two-level systems are adjoined
+    at each site, uniformly gapped local paths on those tori to the toric code with one-site
+    penalties.
+status:
+  scope: >-
+    Theorem 1.1 of the paper, all three items, without hypotheses. It is a statement of existence.
+    The Hamiltonian that the Lean proof constructs follows the printed plan, with other numbers
+    (tiles of 70 or 71 sites, six slots, three auxiliary two-level systems at each site), other
+    local projections, defined from the ground states on all large tori, and another intermediate
+    path. Not formalized: Proposition 7.1 on two separated spins, and the auxiliary
+    statements of the paper with their printed numbers.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    A state of the infinite lattice is given by its values on the operators of all finite regions, a
+    compatible family of positive normalized functionals. The bulk Hamiltonian is the closure of the
+    operator A Omega -> [H, A] Omega on the local vectors, and item 2 speaks about every cyclic
+    representation of the state and says that one exists. Its spectrum is described by the resolvent
+    set. The adjoined degrees of freedom of item 3 are three two-level systems at each site. The
+    statement adds that the supports of the terms fit on the tori of item 1.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: SpinLiquid
+  statements:
+  - source: "Theorem 1.1, items 1, 2 and 3"
+    lean: SpinLiquid.theorem_1_1
+    module: RegistryChallenge
+    status: proved
