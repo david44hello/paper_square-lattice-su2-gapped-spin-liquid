@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "One Spin-1/2 per Site Suffices for a Gapped SU(2)-Invariant Spin Liquid on the Square Lattice"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2026-12-26
+doi: "10.5281/zenodo.25645682"
+repository-code: "https://github.com/david44hello/paper_square-lattice-su2-gapped-spin-liquid"

@@ -1,0 +1,1115 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={One Spin-1/2 per Site Suffices for a Gapped SU(2)-Invariant Spin Liquid on the Square Lattice},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[A gapped $\mathrm{SU}(2)$-invariant spin liquid with one spin-$1/2$ per site]{One Spin-$1/2$ per Site Suffices for a Gapped $\mathrm{SU}(2)$-Invariant Spin Liquid on the Square Lattice}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B20; Secondary 82B10, 81V70, 81P73}
+\keywords{quantum spin liquid, topological order, toric code, spectral gap, frustration-free Hamiltonian, Lieb--Schultz--Mattis theorem, resonating valence bonds}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25645683}{December 26, 2026, 03:30 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PKCNP.CDVWS}{mathpreprints.org/PKCNP.CDVWS}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We construct a finite-range, frustration-free Hamiltonian on the square
+lattice with a single spin $1/2$ at each site. It is invariant under
+unit translations, spin rotations and time reversal. On every sufficiently
+large torus of even area it has four exactly locally indistinguishable ground
+states and a uniform spectral gap. After adjoining product spins on these tori, we give a uniformly
+gapped local path to the toric code, allowing symmetry breaking
+along the path. On the plane the unique frustration-free state is
+pure, symmetric and gapped. The construction superposes tilings of each
+row by intervals of two consecutive lengths. Locally readable singlet
+markers allow all tilings to share a single reference system of odd
+vertex charges. Compressing its Hamiltonian gives a gap bound on the
+whole microscopic Hilbert space. The interactions involve many spins.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PKCNP.CDVWS}{mathpreprints.org/PKCNP.CDVWS} and \href{https://github.com/david44hello/paper_square-lattice-su2-gapped-spin-liquid/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 03:30 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25645683}{doi:10.5281/zenodo.25645683} (latest \href{https://doi.org/10.5281/zenodo.25645682}{25645682}) \textperiodcentered{} \href{https://github.com/david44hello/paper_square-lattice-su2-gapped-spin-liquid/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{The question and the construction}
+
+Can a square array of spin halves form a gapped topological liquid
+without an enlarged unit cell, additional orbitals or broken spin
+symmetry? We answer this existence question allowing arbitrary
+finite-range many-spin interactions. The model is an array of ordinary
+two-dimensional site spaces with no constraint on the allowed inputs.
+Our results are as follows.
+\begin{itemize}
+\item On sufficiently large even-area tori the four ground states are singlets.
+No measurement in a box of half the extent in each direction
+distinguishes them. When one period
+is odd, joint translation eigenstates realize a momentum difference of $\pi$ in the
+other direction.
+\item We obtain a uniform spectral gap on these tori and in the
+infinite system. The plane has only one translation-invariant
+energy-density minimizer, and it is pure even among all states.
+\item We give an explicit deformation establishing intrinsic
+$\mathbb Z_2$ topological order and construct separated spin-$\tfrac12$
+trial excitations of bounded pair energy.
+\end{itemize}
+
+The higher-dimensional Lieb--Schultz--Mattis theorem of Hastings
+\cite{Hastings} obstructs a unique, uniformly gapped ground state for
+finite-range, translation- and spin-rotation-invariant systems with
+an odd number of spin halves per cell on growing tori of even length,
+odd transverse width and bounded aspect ratio. The alternative
+realized here is exact degeneracy that cannot be resolved locally.
+For the physical background see Savary and Balents \cite{SB}.
+
+There are several close precedents. Without spin-rotation invariance,
+Wen's exactly solvable plaquette model \cite{Wen} already has one spin $1/2$
+per square-lattice site and $\mathbb Z_2$ topological order. Raman, Moessner and Sondhi
+\cite{RMS} used lattice decoration to control the relation between
+valence bonds and dimer states. Wang \cite{Wang} encoded degrees of
+freedom in four-spin clusters. Yao and Lee \cite{YL} constructed a
+spin-rotation-invariant liquid on a decorated honeycomb lattice.
+Seidel \cite{Seidel} explicitly sought an analytically accessible
+gapped spin-half liquid on a simple lattice and proposed a kagome
+model. Schuch, Poilblanc, Cirac and P\'erez-Garc\'ia \cite{SPCP}
+related orthogonal dimers to the toric code and constructed a
+four-dimensional ground space for a kagome resonating-valence-bond
+parent Hamiltonian on the torus, with numerical investigations of the
+interpolation. A gap estimate uniform in the sample size is a
+separate requirement. We change both the lattice construction and
+the state to obtain such an estimate with exactly one spin per
+primitive cell.
+
+\begin{theorem}\label{thm:main}
+There is a finite list of orthogonal projections on finite subsets
+of the square lattice, with on-site space $\mathbb C^2$ carrying the
+defining representation of $\mathrm{SU}(2)$. Sum each projection over
+all its translates, with coefficient one. The interaction is invariant
+under spin rotations and time reversal, and has the following properties.
+\begin{enumerate}
+\item On periodic lattices with $M$ rows of $N$ sites, $\min(N,M)$ sufficiently large
+and $NM$ even, the kernel of this sum has dimension four and consists of singlets.
+The spectrum off the kernel is bounded below by $49/50$.
+For the kernel projection $P$, every operator $A$ in an axis-aligned
+periodic box with site counts at most $N/2,M/2$ satisfies $PAP\in\mathbb C P$.
+For $M$ odd the joint momenta in the kernel are $(0,0)$ and $(\pi,0)$,
+each twice. For $N$ odd they are $(0,0)$ and $(0,\pi)$, each twice.
+\item On the infinite lattice there is a unique frustration-free state, that
+is, a state in which every translated projection has expectation zero.
+It is pure, invariant under unit translations, spin rotations and time
+reversal, and is the unique translation-invariant minimizer of energy
+density. Its bulk Hamiltonian in the cyclic representation has a simple
+zero and spectrum otherwise at least $49/50$.
+\item On the same tori, after adjoining fixed on-site product degrees
+of freedom, the Hamiltonian is connected to the toric code with
+decoupled product penalties by a piecewise smooth path on $[0,1]$.
+The added spins initially have one-site product penalties. The gap above
+a four-dimensional kernel is uniform. So are the range, the number
+of terms per site and bounds on the terms and their first derivatives
+on each piece. A single periodic prescription works on a cofinal
+family of tori with both periods divisible by a fixed integer.
+The path need not respect the symmetries.
+\end{enumerate}
+\end{theorem}
+
+The numerical lower bound refers to the displayed normalization of
+the terms. No small interaction range or small total interaction
+strength per site is claimed. An odd number of spins cannot form a
+singlet, explaining the parity restriction.
+
+\medskip\noindent\textbf{How the gap is obtained.}
+First fix a tiling of each row. Retaining one parity bit for each
+overlap of vertical neighbors reduces a fine edge model to a graph
+of bounded degree. The spins in a tile suffice to encode its incident
+edges by orthogonal singlet tags and valence bonds. To remove the
+preferred tiling we use a coherent superposition, with an elementary
+gapped one-dimensional parent. The key point is that a local decoder
+can refine every tiling back to the \emph{same} fine edge states.
+The image of an isometry on the full spin space then contains the
+whole ground space of a reference Hamiltonian. The variational
+principle gives a gap bound on the spin space. The isometry identifies
+the kernel there with the reference ground space. We project onto
+local spans over all schedules and spin rotations, preserving both
+the kernel and the gap bound.
+
+We give the row argument in Section~\ref{sec:row}. It is an explicit
+version of the isometric deformation idea for matrix product states
+\cite{SPG}. Sections~\ref{sec:fine} and \ref{sec:encoding} construct
+the four states. Sections~\ref{sec:parent} and \ref{sec:bulk} prove
+Theorem~\ref{thm:main}. All gap and uniqueness estimates are proved
+below.
+
+\section{A gapped state of fluctuating intervals}\label{sec:row}
+
+Mark the first site of each tile by a one and its other sites by zeros.
+A legal cyclic word has at least one marked site, and successive ones are
+separated by 61 or 62 zeros, including across the seam. For \(N\ge3782\) let \(R_N\)
+be the normalized sum of the computational basis vectors of all legal
+words on the labelled ring of \(N\) sites. We count each word once,
+even if it has a nontrivial period.
+
+\begin{proposition}\label{prop:row}
+There is a fixed integer \(b\ge3907\) and a real orthogonal projector
+\(h^{\mathrm{row}}\) on \(4b\) consecutive bits such that, for \(N\ge 4b\),
+\[
+ H^{\mathrm{row}}_N=\sum_{x\in\mathbb Z/N\mathbb Z}\tau_x(h^{\mathrm{row}})
+ \ \ge\ \tfrac{49}{50}\bigl(I-|R_N\rangle\langle R_N|\bigr),
+ \qquad H^{\mathrm{row}}_N R_N=0 .
+\]
+The interaction on the infinite line has a unique frustration-free
+state, which is pure. On the rings with \(N\ge4b\) there is a piecewise smooth,
+uniformly gapped path from \(H^{\mathrm{row}}_N\) to
+\(\sum_x |1\rangle\langle1|_x\), with uniformly bounded range, local
+norms and local first derivatives. The path need not preserve translations.
+\end{proposition}
+
+\subsection{Boundary labels and concatenation}
+Let \(f(k)\) count ordered compositions of \(k\) into 62 and 63,
+with \(f(0)=1\) and \(f(k)=0\) for \(k<0\).
+For \(k\ge 62\cdot61=3782\), writing \(k=62q+r\) with \(0\le r<62\)
+gives \(k=62(q-r)+63r\) with \(q\ge r\).
+Let \(0<\rho<1\) solve \(\rho^{62}+\rho^{63}=1\) and set
+\(c_0=(62\rho^{62}+63\rho^{63})^{-1}\). Then
+\begin{equation}\label{eq:row-renewal}
+ \sum_{k\ge0} f(k)z^k=\frac{1}{1-z^{62}-z^{63}},
+ \qquad \rho^k f(k)\longrightarrow c_0 .
+\end{equation}
+Indeed, equality in the triangle inequality and coprimality show
+that the only pole in \(|z|\le\rho\) is \(\rho\).
+Subtracting \(c_0/(1-z/\rho)\) cancels this simple pole,
+so the convergence is exponential.
+
+For \(m\ge3907\), let \(\mathcal W_m(i,j)\) consist of the length-\(m\)
+words containing a marked site, exactly \(i\) leading and \(j\) trailing zeros,
+and 61 or 62 zeros between each successive pair of ones,
+where \(0\le i,j\le 62\). The successive distances from the first
+mark to the last form a composition of \(m-1-i-j\), and conversely.
+Thus each class has \(f(m-1-i-j)>0\) words, since \(3907-1-124=3782\).
+Let \(V_m\) take the basis \(|i,j\rangle\) of
+\(\mathcal V\otimes\mathcal V\), \(\mathcal V=\mathbb C^{63}\),
+to the normalized uniform sums over these classes. It is an isometry
+because the classes are disjoint. Write \(S_m=\operatorname{ran}V_m\)
+and let \(\Pi_m\) project onto \(S_m\). Define
+\[
+ \Gamma_m=V_m D_m,\qquad
+ D_m |i,j\rangle =
+ \left(\frac{\rho^{m-1-i-j}f(m-1-i-j)}{c_0}\right)^{1/2}|i,j\rangle .
+\]
+The positive diagonal matrices \(D_m\) converge to the identity.
+The unit vector joining the right label of one block to the left
+label of the next is
+\[
+ \omega=\sum_{\substack{0\le j,k\le62\\j+k\in\{61,62\}}}
+       \sqrt{c_0\,\rho^{j+k+1}}\,|j,k\rangle .
+\]
+There are 62 and 63 terms at the two respective sums, which verifies
+normalization. We have the exact identity
+\begin{equation}\label{eq:row-join}
+ \Gamma_{m+n}=(\Gamma_m\otimes\Gamma_n)
+             (I_{\mathcal V}\otimes|\omega\rangle\otimes I_{\mathcal V})
+ \qquad(m,n\ge3907).
+\end{equation}
+In fact, splitting a word at the chosen cut determines the two inner
+labels \(j,k\) uniquely, and the bond imposes precisely the missing
+gap condition. For outside labels \(i,l\) the three coefficients multiply to
+\(\rho^{(m+n-1-i-l)/2}/\sqrt{c_0}\), as required.
+On closing a ring of such blocks, every legal word has coefficient
+\(\rho^{N/2}\) and all other coefficients vanish. This gives a nonzero
+multiple of \(R_N\) for every such partition.
+
+\subsection{A uniform estimate on three blocks}
+Fix the least \(b\ge3907\) such that
+\[
+ \max_{b\le m<2b}\|D_m-I\|\le 10^{-3}.
+\]
+This is a terminating prescription using finite algebraic comparisons
+by \eqref{eq:row-renewal}. Partition a ring of size \(N\ge4b\)
+into \(\lfloor N/b\rfloor\) blocks of size \(b\), adding the remainder
+to the last block. For \(0\le t\le1\) set
+\[
+ D_m(t)=(1-t)D_m+tI,\qquad \Gamma_m(t)=V_m D_m(t).
+\]
+For a neighboring pair of blocks of sizes \(m,n\), let \(p_i(t)\)
+be the orthogonal projector with kernel
+\[
+ (\Gamma_m(t)\otimes\Gamma_n(t))
+ \bigl(\mathcal V\otimes\operatorname{span}\{\omega\}
+                     \otimes\mathcal V\bigr).
+\]
+The index \(i\) denotes the first block of the pair. Write
+\(B(t)=\sum_i p_i(t)\). At \(t=0\) the pair kernel is \(S_{m+n}\).
+
+On a chain of at least two blocks, a simultaneous zero of all the
+pair terms lies in the tensor product of the block spaces \(S_m\).
+On these spaces the inverses of \(\Gamma_m(t)\) convert the constraints
+into independent conditions that the two factors facing each other
+at each cut lie in \(\operatorname{span}\{\omega\}\). Hence on an open
+chain the joint kernel has dimension \(63^2\), from the two free ends.
+At \(t=0\) it is \(S_s\) for total length \(s\), by \eqref{eq:row-join}.
+On a ring there are no free ends and the kernel is one-dimensional,
+spanned at \(t=0\) by \(R_N\).
+
+At \(t=1\) all pair projectors commute. Indeed, decompose each block
+into \(S_m\) and its orthogonal complement. A pair touching a complement
+has projector equal to the identity on that sector. On the remaining
+pairs the constraints act on disjoint virtual bonds.
+In the coordinates of \(V_m\otimes V_n\), the map taking a pair kernel
+at \(1\) to that at \(t\) is \(D_m(t)\otimes D_n(t)\), within
+\(\delta=2\cdot10^{-3}+10^{-6}\) of the identity. A unit vector in the
+first kernel has distance at most \(\delta\) to the second, and the
+reverse distance is at most \(\delta/(1-\delta)\) by inversion.
+For projections \(P,Q\), use \(P-Q=(I-Q)P-Q(I-P)\) to obtain
+\[
+ \|p_i(t)-p_i(1)\|\le\delta+\frac{\delta}{1-\delta}<\frac1{200}.
+\]
+On three consecutive blocks the sum of the two projectors has constant
+nullity \(63^2\) and at \(t=1\) all positive eigenvalues are at least one.
+The min--max principle therefore bounds its positive eigenvalues by
+\(99/100\) from below throughout the path. Squaring the sum yields
+\[
+ p_i(t)p_{i+1}(t)+p_{i+1}(t)p_i(t)
+ \ \ge\ -\tfrac1{100}\bigl(p_i(t)+p_{i+1}(t)\bigr).
+\]
+Products for disjoint pairs are positive. Summing gives
+\(B(t)^2\ge(49/50)B(t)\), since each term has two neighbors.
+
+\subsection{From the row interaction to a product state}
+Take \(h^{\mathrm{row}}=I-\Pi_{4b}\).
+On any such interval, fixing the exterior of a legal cyclic word leaves
+a union of whole boundary classes. This remains true if the interval
+is the entire ring, when the closing condition is imposed on the two
+labels. Hence all translates annihilate \(R_N\). More generally,
+within any word class on a longer interval, fixing the suffix leaves
+a union of whole classes on a prefix of length \(s\ge3907\). Indeed
+the prefix contains a marked site and only its initial and final zero counts matter
+at the two ends. Thus
+\[
+ S_{4b}\subset S_s\otimes(\mathbb C^2)^{\otimes(4b-s)}
+ \qquad(3907\le s\le4b).
+\]
+At each block start take \(s\) to be the combined length of that
+block and its successor. The corresponding translated term dominates
+\(p_i(0)\) by the inclusion above. The starts are distinct, whence
+\(H^{\mathrm{row}}_N\ge B(0)\). This proves the ring bound and allows
+linear interpolation to \(B(0)\) with the same gap.
+
+Follow \(B(t)\) to \(t=1\). On each neighboring pair, within
+\(S_m\otimes S_n\), use a unitary on the facing virtual factors that
+takes \(\omega\) to \(|0,0\rangle\). Extend by the identity on the
+orthogonal complement. These unitaries can be applied in at most
+three layers of disjoint gates by coloring the cycle edges. Use
+Hermitian logarithms within the indicated sectors, zero elsewhere,
+so the ground vector stays in the block spaces during these layers.
+One further layer of block unitaries takes \(V_m|0,0\rangle\) to
+the all-zero word on each block. Conjugate the Hamiltonian continuously
+through the layers by exponentiating the chosen logarithms. Finally interpolate
+linearly to the sum of the one-bit nonzero penalties, which has
+the same unique product ground state.
+All block sizes and gate types belong to fixed finite sets.
+The pair images have constant rank, so their orthogonal projectors
+are smooth in \(t\) by the full-column-rank projection formula.
+Together these facts give the uniform path bounds stated above.
+The same size-\(b\) blocking can be used on the line and on rings
+of compatible lengths.
+
+\subsection{Uniqueness on the infinite line}
+A frustration-free state exists by taking a local limit along a
+subsequence of rings. In any state vanishing on all translated
+penalties, the density matrix on an interval of
+\(q\ge2\) successive size-\(b\) blocks is supported on \(S_{qb}\).
+Indeed the preceding domination applies to each internal pair, using
+the length-\(4b\) term starting at the pair even if it extends outside
+the interval. The open-chain kernel calculation then applies.
+
+Fix a central interval of positive length \(s\in b\mathbb N\) containing
+the support of a local observable. Add two buffers of length \(m\)
+each, with \(m\) a multiple of \(b\) tending to infinity. By
+\eqref{eq:row-join} any unit vector in \(S_{2m+s}\) is the normalization
+of
+\[
+ (\Gamma_m\otimes\Gamma_s\otimes\Gamma_m)
+      (\xi_{\mathrm{ends}}\otimes\omega\otimes\omega),
+\]
+where the factors are placed on their indicated legs, the two bonds
+join adjacent blocks, and \(\xi_{\mathrm{ends}}\) is an arbitrary unit
+vector on the two outermost legs together. Replacing both buffer maps
+by \(V_m\) changes this unnormalized vector by \(o(1)\) in norm,
+uniformly in the end vector, since \(D_m\to I\) and \(s\) is fixed.
+With these isometries the norm is at least
+\(\lambda_{\min}(D_s)>0\), and tracing out the buffers simply traces
+their virtual legs. The end vector then contributes only its squared
+norm. The resulting normalized central density matrix is independent
+of both \(m\) and the end vector. Consequently the original central
+expectations have a unique limit, uniformly also for mixtures.
+This proves uniqueness on every local observable. Positivity forces
+each component of any convex decomposition of the state to be
+frustration free as well, proving purity and completing the proof
+of Proposition~\ref{prop:row}.
+\section{The four sectors on the microscopic graph}\label{sec:fine}
+
+We first describe a reference system. Its edge bits will ultimately
+be auxiliary. On the square torus
+$\Lambda=(\mathbb Z/N\mathbb Z)\times(\mathbb Z/M\mathbb Z)$
+with $N,M\ge 3$, write $X_e,Z_e$ for the bit flip and sign on edge $e$. A basis vector
+$|z\rangle$ assigns a bit $z_e$ to every edge, with $Z_e$ acting by
+$(-1)^{z_e}$. Use the odd version of the toric code \cite{Kitaev},
+in a convention with diagonal vertex checks:
+\[
+ H^{\rm odd}=\sum_v\frac{I+\prod_{e\ni v}Z_e}{2}
+       +\sum_f\frac{I-\prod_{e\in\partial f}X_e}{2}.
+\]
+The second sum runs over elementary square faces. Each vertex shares
+zero or two edges with a face, so these are commuting projections.
+We use addition modulo two throughout the discussion of chains.
+The vertex constraints say $\partial z=\mathbf1$, where the boundary
+is the incidence sum at each vertex. Call these chains legal. They
+exist exactly for $NM$ even. Necessity follows by summing the
+constraints, and a matching of neighboring pairs along an even
+direction gives an example $z_0$. Assume $NM$ even for the remainder of the torus discussion.
+Flipping the matching bits
+conjugates $H^{\rm odd}$ to the ordinary toric code with a minus
+sign in both families of projectors.
+
+Two legal chains are equivalent when their difference is a sum of
+face boundaries. There are four classes $\mathcal Z_h$, indexed
+after choosing $z_0$ by the two winding parities of $z+z_0$.
+Indeed, on a connected graph with $n=NM$ vertices and $2n$ edges
+the cycle space has dimension $n+1$ by elimination along a spanning
+tree. The only relation among the $n$ face boundaries is their
+total sum, since the two faces at each edge must have equal
+coefficients in a relation. The two parities of crossings of fixed
+dual seams vanish on boundaries and distinguish the two coordinate
+cycles. The face conditions require equal coefficients within each
+class. Consequently the zero space has orthonormal basis
+\[
+ F_h=|\mathcal Z_h|^{-1/2}\sum_{z\in\mathcal Z_h}|z\rangle,
+ \qquad h\in(\mathbb Z/2\mathbb Z)^2,
+\]
+and the positive spectrum is bounded below by one.
+
+\begin{lemma}\label{lem:local}
+Every operator supported in a box that, with a one-step margin, lifts
+into a rectangle of side lengths less than the two periods acts by a
+scalar upon compression to the four-space. The odd interaction has a
+unique frustration-free state on the plane, and that state is pure.
+\end{lemma}
+\begin{proof}
+Expand in products of Pauli matrices, written up to a phase as
+$X^u Z^v$ with two edge subsets $u,v$. Anticommutation with a check
+operator (the product inside a projector) gives zero compression.
+Otherwise $u$ is a cycle in the primal graph and $v$ a cycle in the
+dual. Inside a lifted box each bounds a finite union of faces on
+the respective lattice, as is seen by decomposing into simple loops
+and filling each interior. Thus the product reduces to checks and
+a scalar phase, and all checks have prescribed signs.
+
+A subsequential local limit of torus states gives a frustration-free
+state on the plane. The same calculation determines the expectation
+of every finite Pauli product in any such state. Indeed each check
+has its prescribed eigenvalue on the cyclic vector, since the
+corresponding projection has expectation zero. Local expectations
+determine a state. In any convex decomposition into states, each
+component must also vanish on every positive penalty and hence coincide
+with the original state. This proves purity.
+\end{proof}
+
+The affine character of the labels will be useful. If $N$ is even and
+$M$ odd, use a horizontal matching with the same origin in every row.
+A unit horizontal translation changes it by the sum of all $M$
+horizontal cycles, while a unit vertical translation fixes it.
+Translations act trivially on winding parities of cycles. Thus the
+first translation exchanges pairs of sectors, and the second fixes
+each sector. Interchange the axes for the opposite parity. If both
+periods are even both translations fix all sectors. These statements
+concern the action on the four-dimensional space, independent of any
+particular matching used to name the sectors.
+\section{Encoding the four states in a single spin per site}
+\label{sec:encoding}
+
+A fixed partition into large cells would leave a preferred origin in each
+row. Instead we sum coherently over partitions, using two consecutive
+cell lengths. Two facts make this possible. A short singlet at the start
+of each cell tells us the entire partition by local tests. Moreover the
+states for \emph{all} partitions decode to the same four vectors on the
+fine square lattice. We give the construction on sufficiently large
+$N$ by $M$ tori with $NM$ even. We use the two positive coordinate
+directions to orient the edges, including those crossing a seam.
+
+\subsection{From fine chains to tile variables}
+Let $\mathcal T$ consist of all tilings $T$ obtained by cutting each
+horizontal row independently into intervals of $62$ or $63$ sites.
+Each tiling is labelled by its binary string of starts in each row, with
+a one at the first site of each tile. There is no marked first tile.
+Thus the normalized sum of the $|T\rangle$ is $R_N^{\otimes M}$.
+
+Contract each tile to a vertex. Retain the horizontal edges at cuts.
+For a pair of tiles in consecutive rows with nonempty horizontal
+overlap, group all vertical edges in their overlap into a single
+\emph{bundle}, represented by one coarse edge. The overlap is an
+interval since $N>126$. It has a first site in the positive direction.
+A tile meets at most two tiles in each neighboring row, since meeting
+three would require at least $1+62+1$ sites.
+
+Write $\pi_T z=a$ for the map retaining horizontal cut bits and taking
+the sum modulo two on each vertical bundle. We call $a$ legal if
+\begin{equation}\label{eq:tile-parity}
+  \sum_{e\ni v}a_e=|v|\pmod 2
+  \qquad\text{at every tile }v,
+\end{equation}
+where $|v|$ counts its sites. A legal fine chain $z$ has odd incidence
+at every site. Thus $\pi_T z$ is legal by summing over each tile.
+
+\begin{lemma}\label{lem:tile-lift}
+Every legal $a$ has exactly
+\[
+ d_T=2^{\sum_B (|B|-1)}
+\]
+legal fine lifts, where $B$ runs over vertical bundles. They all belong
+to a single fine sector $h$.
+\end{lemma}
+
+\begin{proof}
+On a bundle fix all bits except the first arbitrarily and solve for
+the first by the prescribed parity. Inside each tile the remaining
+horizontal edges form a path. Starting from the known left cut bit,
+the odd-incidence equations determine successive rightward bits
+uniquely. Equation~\eqref{eq:tile-parity} ensures agreement with the
+given right cut bit at the last site.
+
+Changing a single free choice switches two vertical edges in the same
+bundle. Adding the boundary of the intervening strip of plaquettes
+effects exactly this switch, preserves all horizontal cut bits and
+preserves odd incidence. By uniqueness of the horizontal solution it
+gives the new lift. Such changes connect the fiber, hence its sector
+is constant.
+\end{proof}
+
+Write $\mathcal A_{T,h}$ for the legal coarse chains of sector $h$ and
+$\mathcal Z_h$ for the fine chains in that sector. The map
+\begin{equation}\label{eq:tile-isometry}
+ L_T |a\rangle =
+ d_T^{-1/2}\!\!\sum_{\substack{z\ \mathrm{legal}\\ \pi_T z=a}} |z\rangle
+\end{equation}
+is isometric by disjointness of the fibers. Since
+$|\mathcal Z_h|=d_T|\mathcal A_{T,h}|$, it sends the normalized uniform
+vector on $\mathcal A_{T,h}$ to $F_h$, the normalized uniform vector on
+$\mathcal Z_h$. The factor $d_T$ can change with $T$.
+
+\subsection{A locally detectable singlet}
+Write $[ij]$ for the oriented singlet
+$(|\uparrow_i\downarrow_j\rangle-|\downarrow_i\uparrow_j\rangle)/\sqrt{2}$.
+On four spins let $R$ cyclically shift the tensor factors by one place.
+Put $p=[01][23]$ and $q=Rp$. They are linearly independent
+(their overlap has absolute value $1/2$), and $Rq=p$. Consequently
+\[
+ w=\frac{1}{\sqrt{2}}\left(
+       \frac{p+q}{\|p+q\|}+\frac{p-q}{\|p-q\|}\right)
+ \quad\text{satisfies}\quad \langle w,Rw\rangle=0.
+\]
+Indeed, the two summands in parentheses are unit eigenvectors of
+opposite signs. The maps $E_1 x=w\otimes x$ and $E_2 x=x\otimes w$
+from one spin to five are both intertwiners for $\mathrm{SU}(2)$.
+Hence $E_1^*E_2$ is scalar. Closing the free index gives
+$\operatorname{tr}(E_1^*E_2)=\langle w,R^{\pm1}w\rangle=0$,
+with the sign depending on the convention for $R$. In particular
+the two ranges are orthogonal.
+
+At the start of every tile place the same unit singlet $W$ on its
+first $40$ sites, numbered $0,\ldots,39$. Use $[01][23]$ on the
+first four. Couple the fully symmetric spins on $4,\ldots,19$ and
+$20,\ldots,35$, each of spin $8$, to a real unit vector on their
+unique singlet line.
+Use $w$ on $36,\ldots,39$. Take the tensor product of these three
+factors. Denote by $P_i$ the rank-one test for $W$ starting at site
+$i$, extended by the identity elsewhere.
+
+\begin{lemma}\label{lem:tile-marker}
+On a row the operator identity $P_iP_{i+t}=0$ holds whenever
+$1\le |t|\le 34$. On every state with the prescribed copies of $W$
+in a tiling $T$, $P_i$ acts as the start bit of $T$ at $i$.
+\end{lemma}
+\begin{proof}
+For $t=1$ the last four-spin factors have orthogonal ranges on the
+five sites of their union by the preceding calculation. For
+$2\le t\le34$, at least one of $t,t+2$ lies in
+$[4,18]\cup[20,34]$. The shifted word therefore has an antisymmetric
+pair inside a fully symmetric block of the first word. Taking adjoints
+and translating covers negative shifts. A nonstart lies at distance
+at most $31$ from a true start, so its test vanishes. Each actual
+start passes with certainty.
+\end{proof}
+
+\subsection{Spin states of the tiles}
+Assign eight slots to a tile, one for each horizontal neighbor
+and three for each neighboring row. Order neighbors in that row by
+the first site of the overlap along the tile. Surplus slots stay
+empty. An edge with $a_e=1$ occupies its two endpoint slots. Write
+$S$ for the set of occupied slots at a tile. By
+\eqref{eq:tile-parity}, $|S|$ has the parity of the tile length.
+
+The next $14$ spins after $W$ carry a singlet tag for $S$, chosen
+orthonormally for all subsets. There is room since the multiplicity
+of spin zero on $14$ spins is
+$\binom{14}{7}-\binom{14}{6}=429>2^8$
+(each integer spin above zero contributes equally to weights zero
+and one). For definiteness use successive real spin-coupling basis
+vectors in lexicographic order of intermediate spins, with a fixed
+real phase convention. The remaining $8$ or $9$ spins hold one spin
+per occupied slot in slot order, followed by adjacent singlet pairs.
+This gives an equivariant isometry on the direct sum of the occupied spin spaces over
+\emph{every} $S\subset\{1,\ldots,8\}$ with $|S|\equiv |v|\pmod2$.
+This includes patterns involving the spare slots, which will be
+needed in Section~\ref{sec:spinons}.
+
+On every occupied edge put the two slot spins in an oriented singlet,
+source first. The tile isometries now give a unit singlet
+$|T,a\rangle_{\rm phys}$ in the physical Hilbert space. These
+vectors are orthonormal.
+Different tilings differ at a start test by Lemma~\ref{lem:tile-marker},
+and different chains at fixed tiling have different tags. Translations
+carry the vectors to their translated versions with no sign, since
+all orders and orientations are translation covariant. Define the
+four orthonormal singlets
+\begin{equation}\label{eq:physical-four}
+ \Psi_h =
+ \frac{1}{\sqrt{|\mathcal T|}}\sum_{T\in\mathcal T}
+ \frac{1}{\sqrt{|\mathcal A_{T,h}|}}
+ \sum_{a\in\mathcal A_{T,h}} |T,a\rangle_{\rm phys}.
+\end{equation}
+A translation can permute the affine labels $h$ just as on the fine
+lattice. In particular it preserves their span.
+
+\subsection{Local decoding}
+Let $J$ append a fixed number of clean auxiliary qubits per site.
+Use a start bit, eight slot registers (each with symbols empty, up,
+down, padded to two qubits with empty encoded by two zeros), and bits
+for the two outgoing fine edges. All physical spins and unused
+registers in the output have a fixed computational zero state denoted
+collectively by $|0\rangle_{\rm rest}$.
+
+\begin{proposition}\label{prop:tile-decoder}
+There is a fixed finite list of stages of bounded-support real unitary
+gates, using all translates of each gate type, with the following
+property. Schedule each stage by any proper coloring of its overlapping
+gate supports, executing successive colors in order. For every such
+schedule $c$ the resulting unitary $U_c$ satisfies
+\begin{align}
+ U_c J |T,a\rangle_{\rm phys}
+   &= |T\rangle\otimes L_T |a\rangle\otimes |0\rangle_{\rm rest},
+       \label{eq:decode-basis}\\
+ U_c J\Psi_h
+   &= R_N^{\otimes M}\otimes F_h\otimes |0\rangle_{\rm rest}.
+       \label{eq:decode-four}
+\end{align}
+The color palettes, hence the depth, can be bounded independently
+of both periods.
+\end{proposition}
+
+\begin{proof}
+All controls after the first stage are on unchanged start bits.
+One can decide at a specified site whether a tile of a specified
+length starts there by inspecting the string through its next start.
+The lists of neighbors and slot numbers at both endpoints of any
+incident edge can then be determined by reading the nearby rows
+within a fixed distance, since every tile has length at most $63$.
+For example, one may read within horizontal distance $4\cdot63$ and
+vertical distance two, enabling the requested gate only on locally
+consistent patterns. Index horizontal edges by the site before the
+cut and vertical bundles by the first site of their lower overlap.
+These conventions select each edge once. We describe the actions
+on the intended inputs. Each specified map of orthonormal families
+within the registers of a gate extends to a real unitary there,
+for instance by completing both families in computational basis
+order by Gram--Schmidt. Use the identity on disabled control values.
+
+\begin{enumerate}
+\item At every site $i$ apply
+$(I-P_i)\otimes I+P_i\otimes X$ to the word and the clean start bit,
+where $X$ flips a bit. By Lemma~\ref{lem:tile-marker} each such gate
+records the correct bit without changing the physical basis vector.
+This works in every order, even though tests need not commute on
+arbitrary inputs.
+
+\item At each enabled tile undo its isometry into the slot registers at
+its start, resetting all the physical spins there and throughout the
+tile to zero. The tag is erased in this step since the slots themselves
+record $S$. On legal inputs the targets of distinct tile gates are
+disjoint.
+
+\item For each enabled coarse edge use its two endpoint slots and its
+fine representative bit (the cut edge or the first edge of a vertical
+bundle). Send the two orthogonal inputs, both slots empty or the
+oriented singlet, each with a clean representative bit, to empty
+slots with bit zero or one respectively. This erases all slot data.
+Each slot occurs in at most one enabled edge gate.
+
+\item In each vertical bundle apply Hadamard gates to all bits except
+the first, then add their sum modulo two to the first. This single
+bundle unitary produces the normalized uniform sum of the prescribed
+parity, also for a bundle of length one.
+
+\item Within each tile compute the internal horizontal bits in order
+from its left end. At each step the new bit equals one plus the left
+bit and the two incident vertical bits modulo two. Add this value to
+the clean target by reversible bit flips. The gate for an entire tile
+has bounded support. Distinct tiles write disjoint internal edges and
+read only common exterior data where they overlap.
+\end{enumerate}
+
+The last two steps implement exactly the lift of
+Lemma~\ref{lem:tile-lift}. The actions in each stage are independent
+of order on the stated inputs. Linearity gives the first identity
+and the fiber normalization gives the second. Each stage has a
+bounded-degree conflict graph, including all its controls, so a
+fixed finite palette suffices. The unitaries are defined on the
+entire enlarged Hilbert space. No covariance under spin rotations
+is required of the decoder.
+\end{proof}
+\section{From the decoder to the spin Hamiltonian}\label{sec:parent}
+
+On the enlarged system put
+\[
+ G=\sum_{y=1}^M H_N^{\mathrm{row}}(y)+H^{\rm odd}
+      +\sum_{i\in\mathrm{rest}} |1\rangle\langle 1|_i .
+\]
+The last sum resets the remaining qubits individually, including the
+original spins in the output coordinates. These three groups of terms
+act on separate tensor factors. By Proposition~\ref{prop:row} and
+Section~\ref{sec:fine}, $G$ has gap at least $\gamma=49/50$ and
+kernel spanned by the right sides of \eqref{eq:decode-four}.
+
+Let $P$ project onto the span of the four physical vectors in
+\eqref{eq:physical-four}. For any fixed allowed schedule $c$ let
+$D_c=U_c J$. This is an isometry on the \emph{entire} physical space.
+The projection onto $\ker G$ is exactly $D_c P D_c^*$, since
+every ground vector is accounted for in \eqref{eq:decode-four}.
+Therefore
+\begin{equation}\label{eq:compress}
+ D_c^*G D_c\ \ge\ \gamma D_c^*(I-D_c P D_c^*)D_c
+                 =\gamma (I-P),\qquad G D_c P=0.
+\end{equation}
+In particular there is no additional spectral problem for malformed
+words, incorrect tags or unpaired spins. The arbitrary extensions of
+the local unitaries can affect the excited states but cannot violate
+\eqref{eq:compress}.
+
+The remaining issue is that a particular schedule has no reason to
+respect translations on arbitrary inputs. We give a prescription on
+the plane for finitely many local projectors. On all large tori the
+same prescription will dominate \eqref{eq:compress}.
+
+\subsection{Local schedules}
+Write $G=\sum_{x,\alpha}g_{x,\alpha}$ by anchoring each type of
+term $\alpha$ at its translates $x$. For instance use the left
+endpoint of a row interval and the lower left corner of a face.
+Assign edge registers to their source sites. At each decoding stage
+consider every potential gate, including the gates conditioned on
+classical labels, with its full support including the controls.
+Two gates of that stage conflict when their supports intersect.
+This graph has bounded degree. Use colors $1,\ldots,\Delta+1$
+where $\Delta$ is the largest degree over the stages on the plane.
+Execute in increasing color order within each stage. The maximal
+depth $l$ and maximal support diameter $r$ in the lattice sup metric
+are fixed. Enlarge $r$ to at least one.
+
+For a term $g_{x,\alpha}$ take a box $B_{x,\alpha}$ containing its
+support and its $(l+2)r$ neighborhood, by translating a fixed box
+for each type. List all colorings $p$ of gates wholly in this box
+that are proper at every stage. For each pattern conjugate the term
+by the corresponding circuit in the box and compress the auxiliary
+qubits against their zero state. Denote this positive contraction on
+the physical spins of the box by $C_{x,\alpha,p}$.
+Two facts about this finite list are important.
+\begin{enumerate}
+\item For a full coloring $c$, the local contraction for its restriction
+is $D_c^*g_{x,\alpha}D_c$, extended by identities. In backwards
+conjugation, each layer enlarges the support by at most $r$. Thus no
+omitted gate contributes. Compression against a product of zeros adds
+no support.
+\item Every listed coloring extends to a full coloring. Greedily color
+the other gates in each stage, always having more colors than neighbors.
+This works also on a sufficiently large torus, since the box with its
+gate neighborhood embeds and the conflict degrees are unchanged.
+On the plane use any enumeration of the remaining gates.
+\end{enumerate}
+It follows that every listed contraction annihilates $P$ on each
+such torus, even when different terms use different extensions.
+
+\subsection{One projection per term type}
+Write $V_B(u)=u^{\otimes |B|}$ on the physical spins of a box $B$,
+for $u\in\mathrm{SU}(2)$. For each anchor and type let $h_{x,\alpha}$
+be the orthogonal projector onto
+\begin{equation}\label{eq:span}
+ \operatorname{span}\left\{
+ V_{B_{x,\alpha}}(u)\operatorname{ran} C_{x,\alpha,p}
+       :\ p\text{ listed},\ u\in\mathrm{SU}(2)\right\}.
+\end{equation}
+Here the span is of the union of the indicated subspaces. This is a
+finite-dimensional local rule. Equivalently, start with the ranges
+and repeatedly add their images under the three total spin generators
+of the box until the dimension stops increasing. This gives the same
+space by differentiation and exponentiation. In particular the rule
+does not require any large-volume eigenvector as input.
+
+Define the physical Hamiltonian by
+\[
+                         H=\sum_{x,\alpha} h_{x,\alpha}.
+\]
+It has just one spin half per site. Its terms are translates of fixed
+finite-range projections, invariant under spin rotations. They are
+also real in the chosen basis. Indeed the contractions are real, and
+complex conjugation takes the rotation group onto itself, preserving
+the span in \eqref{eq:span}. This gives time reversal symmetry since
+spin time reversal is complex conjugation followed by a spin rotation.
+
+Every $\Psi_h$ is a singlet. Thus rotating a local contraction on its
+support still gives an operator annihilating all four vectors, since
+that conjugation can equally be performed by a global rotation.
+They are therefore annihilated by the projection in \eqref{eq:span}.
+Each positive contraction is bounded above by its range projection,
+hence by $h_{x,\alpha}$. Picking any one full coloring in every term
+and using \eqref{eq:compress} gives
+\begin{equation}\label{eq:physical-gap}
+               H P=0,\qquad H\ge D_c^*G D_c\ge\gamma(I-P).
+\end{equation}
+No commutativity of the physical projectors has been used.
+\section{Local measurements, the plane and the phase}\label{sec:bulk}
+
+\subsection{Indistinguishability and translations}
+For a physical observable $A$ use any fixed full schedule $c$.
+Matrix elements of $A$ between $\Psi_h$ and $\Psi_{h'}$ equal those of
+$U_c(A\otimes I)U_c^*$ between the corresponding right sides of
+\eqref{eq:decode-four}. The support grows by at most $lr$ in the
+notation of Section~\ref{sec:parent}. Taking the expectation on
+the row and reset registers leaves an operator on the fine edges
+in that neighborhood. Lemma~\ref{lem:local} shows that
+\begin{equation}\label{eq:local-scalar}
+                       P A P=\lambda_A P
+\end{equation}
+whenever the original support fits in a box of side lengths at most
+$N/2,M/2$ and the periods are sufficiently large. This is exact,
+including the off-diagonal entries. Translations permute the $\Psi_h$
+as described for $F_h$ in Section~\ref{sec:fine}, since the maps
+$\pi_T$ intertwine simultaneous translation of the tiling and chain.
+In particular on an even-by-odd torus the ground space contains both
+horizontal momenta $0$ and $\pi$, each twice. There is no local
+observable distinguishing these momentum states.
+
+\subsection{The infinite-volume state}
+We work with states on the norm closure of the local matrix algebras.
+Subsequential limits of torus ground states exist by compactness on
+successive finite boxes and are frustration free. To see uniqueness,
+take \emph{any} frustration-free plane state $\varphi$ and adjoin the
+pure product of zero auxiliary bits. Choose a full schedule on the
+plane. The finite layers define an automorphism on observables since
+a local operator meets only finitely many gates in each layer and the
+inverse layers have the same property. In the output state each
+$g_{x,\alpha}$ has expectation $\varphi(C_{x,\alpha,p})=0$, using
+the restriction $p$ of this schedule and $0\le C_{x,\alpha,p}\le
+h_{x,\alpha}$.
+
+There is exactly one such output state. Its restrictions to the fine
+edges, to each row of start bits and to the reset qubits are fixed and
+pure by Lemma~\ref{lem:local}, Proposition~\ref{prop:row} and the
+one-site constraints. Each pure marginal factors from the rest.
+Indeed conditioning its expectations on any positive contraction
+on the other factors decomposes the marginal into two positive
+functionals, each necessarily proportional to it by purity.
+Iteration and linearity determine all local expectations. Inverting
+the fixed schedule and restricting to the physical spins proves
+uniqueness of $\varphi$. It is pure because the positive penalties
+vanish on each component of any convex decomposition. It is invariant
+under all symmetries of the interaction that permute the terms or
+preserve them separately, in particular translations, spin rotations
+and time reversal. All torus limits agree with it.
+
+Among translation-invariant states the energy density is the sum
+of the expectations of the finitely many terms anchored at the origin.
+Its minimum is zero and any minimizer vanishes on every term by
+translation invariance and positivity. Thus $\varphi$ is also the
+unique translation-invariant minimizer. This assertion does not
+classify states with localized excitations under other definitions
+of infinite-volume ground states.
+
+\subsection{The bulk gap}
+For local $A$, write $\varphi_{N,M}$ for any unit-vector ground
+state expectation. The gap \eqref{eq:physical-gap} and
+\eqref{eq:local-scalar} give, for all sufficiently large periods,
+\[
+ \varphi_{N,M}(A^*[H,A])\ \ge\
+ \gamma\big(\varphi_{N,M}(A^*A)-|\varphi_{N,M}(A)|^2\big).
+\]
+Indeed the projection of $A$ applied to a ground vector onto the
+ground space is $\lambda_A$ times that same vector. Only finitely
+many terms occur in the commutator, so this passes to $\varphi$.
+
+For clarity, let $\Omega$ be the cyclic vector of the Hilbert space
+representation defined by $\varphi$, suppressing the representation
+symbol. Set $D A\Omega=\sum_X[h_X,A]\Omega$ on local vectors, with
+$X$ indexing the individual terms and also denoting their supports.
+Since $h_X\Omega=0$, the operator is well defined, symmetric and
+nonnegative. Here are details that justify passage to its
+self-adjoint closure. Put $J_*=\sup_x\sum_{X\ni x}\|h_X\|$ and
+$r_*=\sup_X |X|$. For $A$ supported on $s$ sites one has
+\[
+ \|D^n A\Omega\|\le\|A\|(2J_*)^n
+                         \prod_{j=0}^{n-1}(s+jr_*).
+\]
+At each step of a nested commutator only terms touching the support
+accumulated so far can contribute. Each adds at most $r_*$ sites.
+For $0<t<(2J_*r_*)^{-1}$ the series
+$v(t)=\sum_{n\ge0}(-t)^nD^nv/n!$ thus converges in graph norm for
+every local vector $v$, with a common interval of convergence.
+It satisfies $v'(t)=-\overline Dv(t)$, so
+$\|v(t)\|\le\|v\|$. If $y$ is orthogonal to the range of $D+I$,
+then $\langle y,v(t)\rangle=e^t\langle y,v\rangle$. Taking the
+supremum over unit local vectors yields $e^t\|y\|\le\|y\|$, hence
+$y=0$. The closed operator $\overline D+I$ is bounded below by one
+and has dense range, hence is onto. Its bounded inverse is symmetric
+and self-adjoint, proving self-adjointness of $\overline D$.
+The variance estimate extends by graph closure to
+\[
+          \overline D\ \ge\ \gamma (I-|\Omega\rangle\langle\Omega|).
+\]
+This is the claimed gap for the bulk Hamiltonian.
+
+\subsection{A uniformly gapped deformation}
+Adjoin the same auxiliary registers as before and add one-site
+penalties fixing each auxiliary bit to zero. This stabilized $H$
+and $U_c^*G U_c$ have exactly the same kernel $J\operatorname{ran}P$
+and gap at least $\gamma$. Their straight segment has both properties.
+Remove the decoder by conjugating along paths of the individual
+layers, using Hermitian logarithms of norm at most $\pi$ on the
+fixed supports. Now use the path of Proposition~\ref{prop:row}
+simultaneously on every row. The gap of a sum on separate factors
+is at least the minimum of the factor gaps. Finally conjugate the
+odd toric code by the matching flips along one layer of continuous
+one-bit rotations. This leaves the ordinary toric code and product
+penalties.
+
+These paths have a fixed number of pieces. Each site meets only a
+bounded number of terms, with uniformly bounded supports, norms and
+first derivatives on each piece. The statement applies to every large
+even-area torus, allowing the blocking, coloring and matching to depend
+on its periods. There is also a common periodic prescription on a
+cofinal family. Lift a proper coloring from one fixed square torus
+of period larger than twice every gate diameter. Each neighbor of a
+gate on the quotient has a conflicting lift at any fixed lift of that
+gate. The degree is therefore at most $\Delta$ and the original
+palette suffices. Distinct conflicting gates cannot be identified by
+this quotient, so the lift is proper. Use size-$b$ blocks, alternating colors on
+successive block bonds and a horizontal matching. Take both periods
+divisible by the coloring period and by $2b$.
+No symmetry along the path is required. This gives the asserted
+equivalence in the sense of uniformly gapped local paths after adding
+product degrees of freedom.
+\section{Two separated spins at bounded energy}\label{sec:spinons}
+
+The construction also yields a direct test for spin fractionalization.
+The following statement concerns trial states. It asserts neither that
+they are energy eigenvectors nor that individual excitations propagate.
+
+\begin{proposition}\label{prop:spinons}
+There are constants $d_0,C$ independent of the periods with the
+following properties on every sufficiently large even-area torus.
+Use periodic sup distance. Fix any two sites $s,t$ at distance
+greater than $2d_0$, any sector $h$ and any edge path $\ell$ from
+$s$ to $t$. There is an isometry
+\[
+  W_{s,t}\colon \mathbb C^2\otimes\mathbb C^2
+                  \longrightarrow \mathcal H_{\mathrm{phys}},
+\]
+possibly depending on $h,\ell$, intertwining $u\otimes u$ with global
+spin rotation by $u\in\mathrm{SU}(2)$. On its image, rotations of the
+two factors separately are realized by unitary representations supported in the
+disjoint $d_0$-neighborhoods of $s$ and $t$. Every physical penalty
+anchored outside these neighborhoods annihilates the image, and
+$W_{s,t}^*H W_{s,t}\le C I$. For each unit $\xi$ a physical contraction
+supported in the $d_0$-neighborhood of $\ell$ maps $\Psi_h$ to
+$W_{s,t}\xi$.
+
+For each rectangular set $A$ of sites enclosing $s$ alone whose
+cut edges stay at distance at least $d_0$ from both endpoints, there
+is a self-adjoint contraction $O_A$ supported in the $d_0$-neighborhood
+of those edges with
+\[
+ O_A P=(-1)^{|A|}P,\qquad
+ O_A W_{s,t}=-(-1)^{|A|}W_{s,t}.
+\]
+Here a neighborhood of an edge uses the union of the neighborhoods
+of its two incident sites.
+\end{proposition}
+
+\begin{proof}
+Fix $h$ and a path $\ell$ from $s$ to $t$ on the fine graph. The vector
+$X_\ell F_h$, with $X_\ell$ the product of bit flips on the path,
+is uniform on a class of chains with even incidence at $s,t$ and
+odd incidence elsewhere. For each tiling compress these chains as
+in Lemma~\ref{lem:tile-lift}. The incidence in
+\eqref{eq:tile-parity} changes by one on the two endpoint tiles,
+which are distinct. The bundle choices, horizontal solution and
+strip argument still apply with these modified incidences.
+
+Reserve the third downward slot at every tile, always unused since
+a tile meets at most two tiles below. At each endpoint tile occupy
+this extra slot with the corresponding free spin. This restores
+the correct parity of the occupied set for the same tile isometry.
+Use the same normalized sum as in \eqref{eq:physical-four}, with the
+modified class and these two insertions, to define $W_{s,t}$.
+Start tests and tags still distinguish the summands, so this map
+is isometric. All other spins enter in singlets or through
+intertwiners, giving the stated rotation law.
+
+For the proof append two more clean qubits at the fixed sites $s,t$,
+writing $J'$ for this enlarged inclusion. Extend $U_c$ by the identity
+on these qubits. Construct $\widetilde U_c$ by changing the decoding
+only near the endpoints. After tile decoding, use the start bits to
+locate the tile containing each endpoint and transfer its extra slot
+to the new qubit, leaving that slot empty. This is a unitary extension
+of the map from the two occupied symbols with a clean qubit to the
+empty symbol with the corresponding qubit value. In the horizontal
+solve use even incidence at the endpoints, including when an endpoint
+is the last site, where this affects only the redundant constraint.
+All modifications have uniformly bounded support and depth. Thus
+for every two-spin vector $\xi$,
+\[
+ \widetilde U_c J'W_{s,t}\xi
+   =R_N^{\otimes M}\otimes X_\ell F_h
+           \otimes |0\rangle_{\rm rest}\otimes \xi .
+\]
+Conjugate a rotation of either new qubit back by $\widetilde U_c$
+and compress with $J'$. The result has bounded support about that
+endpoint. By the displayed identity it acts exactly as the
+corresponding rotation on the trial space. These two local families
+commute by disjoint support and restrict to spin-$1/2$
+representations on their respective factors.
+
+For actual patch unitaries, denote one such compression by $L(u)$
+and let $\sigma$ be the reduction of $W_{s,t}W_{s,t}^*/4$ to its
+patch. Every patch operator $A$ with $A W_{s,t}=0$ vanishes on
+$\operatorname{ran}\sigma$, since $\operatorname{tr}(A^* A\sigma)=0$.
+Thus the group law holds there. This subspace is invariant since
+$L(u)\sigma L(u)^*=\sigma$ by partial trace. Together with
+$L(u)^*=L(u^{-1})$ and $L(1)=I$, this gives a unitary representation
+on that subspace. Extend by the identity on its orthogonal complement.
+
+To create the pair, choose a unitary $B_\xi$ on the two new qubits taking
+$|0,0\rangle$ to a given unit vector $\xi$. The physical contraction
+\[
+   (J')^*\widetilde U_c^* (X_\ell\otimes B_\xi)U_c J'
+\]
+maps $\Psi_h$ to $W_{s,t}\xi$, with identities on omitted factors.
+Its support stays within a fixed distance of $\ell$. To see this,
+insert $U_c U_c^*$ immediately before $X_\ell\otimes B_\xi$.
+The factor $\widetilde U_c^* U_c$ is supported near the endpoints
+by cancellation of common gates outside their bounded light cones,
+and $U_c^*(X_\ell\otimes B_\xi)U_c$ enlarges the path support by
+only a fixed distance. Compression adds no support. In particular
+there is no postselection factor. In fact, writing this contraction
+as $K$, one has $(I-K^*K)\Psi_h=0$ by positivity and equality of
+norms. A polar decomposition on the finite strip, extending the
+partial isometry to a unitary there, gives a strip unitary with
+the same action on $\Psi_h$. No bound on its circuit depth is asserted.
+
+For a physical penalty far from both endpoints, conjugating its
+extension by identity into the output coordinates gives the same
+operator for $U_c$ and $\widetilde U_c$. Its support lies in a box
+avoiding both endpoints, with room for a one-step margin.
+On this box $X_\ell F_h$ has the same reduced state as $F_h$.
+Indeed the Pauli calculation of Lemma~\ref{lem:local} only uses
+checks inside the enlarged box, whose signs are unchanged.
+The expectation of the penalty therefore vanishes by
+\eqref{eq:decode-four}, and positivity gives annihilation.
+Choose $d_0$ large enough to cover these fixed support enlargements,
+the tile lengths and the endpoint modifications. Only a bounded
+number of penalties of norm at most one remain, giving $C$.
+
+Finally let $A$ be a rectangular set of vertices enclosing $s$ alone
+whose edge boundary stays sufficiently far from both endpoints.
+The fine observable $\prod_{e\in\partial_{\rm cut} A} Z_e$, on edges
+with exactly one endpoint in $A$, is the product of all vertex checks
+in $A$. Its eigenvalue is $(-1)^{|A|}$ on every $F_h$ and
+$-(-1)^{|A|}$ on $X_\ell F_h$. Conjugate back by $U_c$ and compress
+with $J'$. This gives a physical observable in a fixed-width
+neighborhood of the loop. It is unchanged if $\widetilde U_c$ is used
+instead, so both eigenvalue assertions carry over exactly.
+Here $d_0$ may be taken integral and larger than twice the fixed
+radii needed for these conjugations. In particular the square of
+radius $d_0$ around $s$ supplies such a loop for large periods.
+\end{proof}
+
+\section{Scope}
+The result concerns existence at a prescribed microscopic spin
+content and translation symmetry. The row direction is distinguished.
+The local projectors have large supports and involve many spins.
+In particular the construction does not establish a liquid for a
+two-spin Heisenberg exchange Hamiltonian, or for any specified
+nearest-neighbor model. The deformation identifies the intrinsic
+phase after symmetry constraints are removed. It does not classify
+phases under symmetry-preserving deformations.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{Hastings} M.~B.~Hastings, Lieb-Schultz-Mattis in higher dimensions,
+Phys. Rev. B \textbf{69}, 104431 (2004).
+\bibitem{Kitaev} A.~Yu.~Kitaev, Fault-tolerant quantum computation by anyons,
+Ann. Phys. \textbf{303}, 2--30 (2003).
+\bibitem{RMS} K.~S.~Raman, R.~Moessner and S.~L.~Sondhi,
+$\mathrm{SU}(2)$-invariant spin-$1/2$ Hamiltonians with resonating and
+other valence bond phases, Phys. Rev. B \textbf{72}, 064413 (2005).
+\bibitem{SB} L.~Savary and L.~Balents, Quantum spin liquids: a review,
+Rep. Prog. Phys. \textbf{80}, 016502 (2017).
+\bibitem{SPG} N.~Schuch, D.~P\'erez-Garc\'ia and I.~Cirac,
+Classifying quantum phases using matrix product states and
+projected entangled pair states, Phys. Rev. B \textbf{84}, 165139 (2011).
+\bibitem{SPCP} N.~Schuch, D.~Poilblanc, J.~I.~Cirac and D.~P\'erez-Garc\'ia,
+Resonating valence bond states in the PEPS formalism,
+Phys. Rev. B \textbf{86}, 115108 (2012).
+\bibitem{Seidel} A.~Seidel, Linear independence of nearest-neighbor
+valence-bond states on the kagome lattice and construction of an
+$\mathrm{SU}(2)$-invariant spin-$1/2$ Hamiltonian with a
+Sutherland-Rokhsar-Kivelson quantum liquid ground state,
+Phys. Rev. B \textbf{80}, 165131 (2009).
+\bibitem{Wang} F.~Wang, Realization of the exactly solvable Kitaev
+honeycomb lattice model in a spin-rotation-invariant system,
+Phys. Rev. B \textbf{81}, 184416 (2010).
+\bibitem{Wen} X.-G.~Wen, Quantum orders in an exact soluble model,
+Phys. Rev. Lett. \textbf{90}, 016803 (2003).
+\bibitem{YL} H.~Yao and D.-H.~Lee, Fermionic magnons, non-Abelian
+spinons, and the spin quantum Hall effect from an exactly solvable
+spin-$1/2$ Kitaev model with $\mathrm{SU}(2)$ symmetry,
+Phys. Rev. Lett. \textbf{107}, 087205 (2011).
+\end{thebibliography}
+\end{document}
