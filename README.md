@@ -1,31 +1,43 @@
 # One Spin-1/2 per Site Suffices for a Gapped SU(2)-Invariant Spin Liquid on the Square Lattice
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/PKCNP.CDVWS  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25645683  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25649117  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25645682
 
 ## Abstract
 
 We construct a finite-range, frustration-free Hamiltonian on the square lattice with a single spin 1/2 at each site. It is invariant under unit translations, spin rotations and time reversal. On every sufficiently large torus of even area it has four exactly locally indistinguishable ground states and a uniform spectral gap. After adjoining product spins on these tori, we give a uniformly gapped local path to the toric code, allowing symmetry breaking along the path. On the plane the unique frustration-free state is pure, symmetric and gapped. The construction superposes tilings of each row by intervals of two consecutive lengths. Locally readable singlet markers allow all tilings to share a single reference system of odd vertex charges. Compressing its Hamiltonian gives a gap bound on the whole microscopic Hilbert space. The interactions involve many spins.
 
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_square-lattice-su2-gapped-spin-liquid/tree/v1.01/lean (checked with `lake comparator` using `nanoda` 0.4.32 and also available at `main/lean`). The main result, Theorem 1.1 with all three items (`SpinLiquid.theorem_1_1`), is formally proved directly from Lean's three standard axioms with no hypotheses, no external results assumed, no custom axioms, and no steps of this paper's own proof assumed. Lean proves this existence claim using a different construction. The printed auxiliary results (Proposition 2.1, Lemmas 3.1, 4.1 and 4.2, and Proposition 4.3) and the result on two separated spins at bounded energy (Proposition 7.1) are outside the formalization. See [`lean/README.md`](lean/README.md).
+
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_square-lattice-su2-gapped-spin-liquid/
+
 ## Contents
 
-- `paper/square_lattice_su2_gapped_spin_liquid_v1.pdf`: the paper (v1, 14 pages).
-- `paper/square_lattice_su2_gapped_spin_liquid_v1.tex`: its LaTeX source.
+- `paper/square_lattice_su2_gapped_spin_liquid_v2.pdf`: the paper (v2, 14 pages).
+- `paper/square_lattice_su2_gapped_spin_liquid_v2.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 03:30:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981635** (`2026-12-26 03:55:38 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_square-lattice-su2-gapped-spin-liquid/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_square-lattice-su2-gapped-spin-liquid/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 03:30:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981635** (`2026-12-26 03:55:38 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
